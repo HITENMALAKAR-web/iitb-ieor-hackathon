@@ -1,0 +1,51 @@
+# Plays your agent in the online arena from GitHub Actions, so it can play while nobody on the team is online.
+#
+# The arena starts this workflow itself (through the organisers' GitHub App, which you install on this
+# repository) up to 3 times a day, for one rated match against a team of similar rating, and stops it when the
+# match is done: from about 4 minutes of your Actions minutes (a fast agent) up to 45. You can also start it by hand
+# (Actions tab -> LineShift play -> Run workflow) to play a few practice matches.
+#
+# One-time setup: Settings -> Secrets and variables -> Actions -> New repository secret, name LINESHIFT_TOKEN,
+# value = your team token. This file needs nothing else: the arena address is built in below. Rated play needs two
+# more steps, the App and one run by hand: see "Get rated: six steps" in README.md. (Only if the organisers announce a new
+# address: add a repository *variable* LINESHIFT_SERVER with it.) The first run you start by hand also tells the arena which repository is yours. Keep the name of this file: the arena looks for play.yml on your default branch.
+name: LineShift play
+on:
+  workflow_dispatch:
+    inputs:
+      run:
+        description: "Run id (the arena fills this in; leave empty when you start it by hand)"
+        required: false
+        default: ""
+      server:
+        description: "Arena address (leave empty)"
+        required: false
+        default: ""
+permissions:
+  contents: read
+concurrency:
+  group: lineshift-play
+  cancel-in-progress: false
+jobs:
+  play:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45           # one rated match: each team has a 20-minute chess clock per game; both games move in step, so at most about 2 x 20 minutes plus start-up
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.11"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Play
+        env:
+          LINESHIFT_TOKEN: ${{ secrets.LINESHIFT_TOKEN }}
+          SERVER: ${{ inputs.server || vars.LINESHIFT_SERVER || 'https://143-110-248-16.sslip.io' }}
+          RUN: ${{ inputs.run }}
+        run: |
+          if [ -z "$LINESHIFT_TOKEN" ]; then echo "::error::Add your team token as the repository secret LINESHIFT_TOKEN"; exit 1; fi
+          if [ -n "$RUN" ]; then
+            python -m lineshift connect --server "$SERVER" --run "$RUN" agent.py:Agent
+          else
+            python -m lineshift connect --server "$SERVER" --matches 3 agent.py:Agent
+          fi

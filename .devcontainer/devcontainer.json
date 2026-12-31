@@ -1,0 +1,13 @@
+{
+  "name": "LineShift",
+  "image": "mcr.microsoft.com/devcontainers/python:3.11",
+  "features": {
+    "ghcr.io/devcontainers/features/docker-in-docker:2": {}
+  },
+  "postCreateCommand": "pip install --quiet jupyter && (grep -v '^\s*#' requirements.txt | grep -q . && pip install --quiet -r requirements.txt || true)",
+  "customizations": {
+    "vscode": {
+      "extensions": ["ms-python.python", "ms-toolsai.jupyter"]
+    }
+  }
+}

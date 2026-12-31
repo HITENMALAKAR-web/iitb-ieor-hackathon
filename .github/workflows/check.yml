@@ -1,0 +1,22 @@
+# Runs the self-check in the official container. Manual only (Actions tab -> LineShift check -> Run workflow),
+# so it uses Actions minutes only when you ask for it.
+name: LineShift check
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.11"
+      - run: python -m lineshift check . --container --report check_report.json
+      - if: always()
+        uses: actions/upload-artifact@v6
+        with:
+          name: check-report
+          path: check_report.json
