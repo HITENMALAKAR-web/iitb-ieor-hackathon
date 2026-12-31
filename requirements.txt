@@ -1,0 +1,2 @@
+# Allowed: numpy, scipy, pandas, scikit-learn, statsmodels, pulp, ortools, networkx
+# numpy==1.26.4
