@@ -1,0 +1,88 @@
+{
+  "name": "LineShift India",
+  "note": "Fully synthetic. Customers, plants and numbers are invented and illustrative, not taken from any real company.",
+  "start_date": "2027-04-05",
+  "currency": "INR",
+  "start_cash": 1500000000,
+  "credit_limit": 2000000000,
+  "interest_debit_annual": 0.12,
+  "interest_credit_annual": 0.04,
+  "holding_rate_weekly": 0.0025,
+  "depreciation_weeks": 520,
+  "decision_weeks": 13,
+  "horizon_weeks": 1040,
+  "price_escalation_annual": 0.045,
+  "cost_inflation_annual": 0.04,
+
+  "commodities": {
+    "steel": {"name": "Steel", "unit": "kg", "base_price": 70, "weekly_vol": 0.022, "lead_weeks": 3, "imported": false, "freight_per_unit_100km": 0.4},
+    "aluminium": {"name": "Aluminium", "unit": "kg", "base_price": 250, "weekly_vol": 0.028, "lead_weeks": 4, "imported": false, "freight_per_unit_100km": 0.4},
+    "electronics": {"name": "Electronic module", "unit": "module", "base_price": 20000, "weekly_vol": 0.01, "lead_weeks": 8, "imported": true, "freight_per_unit_100km": 50}
+  },
+
+  "products": {
+    "PST": {"name": "Powered seat set", "segment": "rail", "price": 350000, "bom": {"steel": 40, "aluminium": 30, "electronics": 4}, "other_cost": 120000, "ship_cost_per_100km": 300, "line": {"rate": 60, "crew": 65, "cost": 240000000, "build_weeks": 16, "ramp_weeks": 10}},
+    "LGR": {"name": "Luggage rack", "segment": "rail", "price": 120000, "bom": {"steel": 260, "aluminium": 20, "electronics": 0}, "other_cost": 52000, "ship_cost_per_100km": 400, "line": {"rate": 250, "crew": 80, "cost": 330000000, "build_weeks": 16, "ramp_weeks": 8}},
+    "IPN": {"name": "Interior panel set", "segment": "rail", "price": 600000, "bom": {"steel": 900, "aluminium": 300, "electronics": 3}, "other_cost": 160000, "ship_cost_per_100km": 1500, "line": {"rate": 30, "crew": 50, "cost": 220000000, "build_weeks": 20, "ramp_weeks": 12}},
+    "FLK": {"name": "Folding lift kit", "segment": "rail", "price": 900000, "bom": {"steel": 1200, "aluminium": 700, "electronics": 6}, "other_cost": 170000, "ship_cost_per_100km": 2500, "line": {"rate": 20, "crew": 55, "cost": 230000000, "build_weeks": 20, "ramp_weeks": 12}},
+    "CST": {"name": "Cab step", "segment": "cv", "price": 9000, "bom": {"steel": 18, "aluminium": 6, "electronics": 0}, "other_cost": 2700, "ship_cost_per_100km": 15, "line": {"rate": 4000, "crew": 70, "cost": 330000000, "build_weeks": 12, "ramp_weeks": 6}},
+    "MRB": {"name": "Mirror bracket", "segment": "cv", "price": 4500, "bom": {"steel": 9, "aluminium": 3, "electronics": 0}, "other_cost": 1350, "ship_cost_per_100km": 8, "line": {"rate": 8000, "crew": 65, "cost": 300000000, "build_weeks": 12, "ramp_weeks": 6}}
+  },
+
+  "service": {"window_weeks": 12, "escalate_strikes": 4, "churn_strikes": 8, "churn_hazard_weekly": 0.05},
+  "segments": {"rail": {"due_weeks": 2, "max_backlog_weeks": 8, "service_threshold": 0.88, "late_penalty_weekly": 0.005}, "cv": {"due_weeks": 1, "max_backlog_weeks": 3, "service_threshold": 0.9, "late_penalty_weekly": 0.0}},
+
+  "sites": {
+    "FBD": {"name": "Faridabad", "lat": 28.41, "lon": 77.31, "existing": true, "max_lines": 5, "wage_weekly": 22000, "fixed_cost_weekly": 5500000, "open_cost": 0, "open_weeks": 0, "hire_pool_weekly": 40, "attrition_annual": 0.24, "port_km": 1400, "book_value": 400000000},
+    "PUN": {"name": "Pune", "lat": 18.52, "lon": 73.86, "existing": true, "max_lines": 5, "wage_weekly": 23000, "fixed_cost_weekly": 5000000, "open_cost": 0, "open_weeks": 0, "hire_pool_weekly": 32, "attrition_annual": 0.28, "port_km": 150, "book_value": 350000000},
+    "CHN": {"name": "Chennai", "lat": 13.08, "lon": 80.27, "existing": true, "max_lines": 6, "wage_weekly": 20000, "fixed_cost_weekly": 3000000, "open_cost": 0, "open_weeks": 0, "hire_pool_weekly": 40, "attrition_annual": 0.2, "port_km": 20, "book_value": 200000000},
+    "SND": {"name": "Sanand", "lat": 22.99, "lon": 72.38, "existing": false, "max_lines": 8, "wage_weekly": 18500, "fixed_cost_weekly": 3500000, "open_cost": 800000000, "open_weeks": 30, "hire_pool_weekly": 48, "attrition_annual": 0.16, "port_km": 60, "book_value": 0},
+    "HSR": {"name": "Hosur", "lat": 12.74, "lon": 77.83, "existing": false, "max_lines": 7, "wage_weekly": 19500, "fixed_cost_weekly": 3500000, "open_cost": 700000000, "open_weeks": 26, "hire_pool_weekly": 40, "attrition_annual": 0.18, "port_km": 300, "book_value": 0},
+    "NGP": {"name": "Nagpur", "lat": 21.15, "lon": 79.09, "existing": false, "max_lines": 8, "wage_weekly": 17500, "fixed_cost_weekly": 3200000, "open_cost": 750000000, "open_weeks": 30, "hire_pool_weekly": 45, "attrition_annual": 0.17, "port_km": 800, "book_value": 0},
+    "VZG": {"name": "Visakhapatnam", "lat": 17.69, "lon": 83.22, "existing": false, "max_lines": 6, "wage_weekly": 18000, "fixed_cost_weekly": 3400000, "open_cost": 700000000, "open_weeks": 28, "hire_pool_weekly": 40, "attrition_annual": 0.19, "port_km": 10, "book_value": 0}
+  },
+
+  "initial_lines": [
+    {"site": "FBD", "product": "PST"},
+    {"site": "FBD", "product": "LGR"},
+    {"site": "FBD", "product": "CST"},
+    {"site": "FBD", "product": "MRB"},
+    {"site": "PUN", "product": "PST"},
+    {"site": "PUN", "product": "IPN"},
+    {"site": "PUN", "product": "FLK"},
+    {"site": "CHN", "product": "LGR"}
+  ],
+
+  "workforce": {"hire_lead_weeks": 3, "notice_weeks": 4, "recruit_cost": 60000, "transfer_cost": 100000, "transfer_accept_rate": 0.6, "transfer_weeks": 2, "training_weeks": 16, "trainee_start_productivity": 0.3, "max_overtime": 0.25, "overtime_premium": 1.5, "max_wage_premium": 0.3},
+
+  "projects": {"move_cost_share": 0.4, "move_runout_weeks": 4, "move_setup_weeks": 14, "move_ramp_share": 0.8, "capex_upfront_share": 0.5, "line_overhead_weekly_share": 0.0015, "close_weeks": 13, "closure_pay_weeks": 12, "site_sale_share": 0.5, "reopen_weeks": 26, "reopen_cost_share": 0.6},
+
+  "score": {"inventory_factor": 0.8, "book_value_factor": 0.5, "terminal_ebit_weeks": 26, "terminal_multiple": 2.0, "insolvency_penalty": 1000000000},
+
+  "customers": {
+    "C01": {"name": "Ganga Coachworks", "segment": "rail", "lat": 26.85, "lon": 80.95, "demand": {"PST": 25, "LGR": 90, "FLK": 6, "IPN": 6}},
+    "C02": {"name": "Deccan Rail Systems", "segment": "rail", "lat": 17.39, "lon": 78.49, "demand": {"PST": 15, "LGR": 60, "IPN": 6}},
+    "C03": {"name": "Kaveri Coach Factory", "segment": "rail", "lat": 13.1, "lon": 80.2, "demand": {"PST": 25, "LGR": 110, "FLK": 7, "IPN": 8}},
+    "C04": {"name": "Narmada Loco Works", "segment": "rail", "lat": 23.26, "lon": 77.41, "demand": {"LGR": 30, "IPN": 4}},
+    "C05": {"name": "Hooghly Metro Rail", "segment": "rail", "lat": 22.57, "lon": 88.36, "demand": {"PST": 8, "LGR": 25, "FLK": 2}},
+    "C06": {"name": "Konkan Rail Integrator", "segment": "rail", "lat": 19.08, "lon": 72.88, "demand": {"PST": 10, "LGR": 35, "FLK": 2}},
+    "C07": {"name": "Capital Metro Corp", "segment": "rail", "lat": 28.7, "lon": 77.1, "demand": {"PST": 7, "LGR": 30, "IPN": 2}},
+    "C08": {"name": "Subarnarekha Trucks", "segment": "cv", "lat": 22.8, "lon": 86.2, "demand": {"CST": 900, "MRB": 1500}},
+    "C09": {"name": "Sahyadri Motors", "segment": "cv", "lat": 18.75, "lon": 73.86, "demand": {"CST": 700, "MRB": 1600}},
+    "C10": {"name": "Malwa Commercial Vehicles", "segment": "cv", "lat": 22.61, "lon": 75.68, "demand": {"CST": 450, "MRB": 1000}},
+    "C11": {"name": "Hosur Heavy Vehicles", "segment": "cv", "lat": 12.74, "lon": 77.83, "demand": {"CST": 500, "MRB": 1100}},
+    "C12": {"name": "Coromandel Bus Co", "segment": "cv", "lat": 13.0, "lon": 80.15, "demand": {"CST": 250, "MRB": 500}},
+    "C13": {"name": "Yamuna Tractors", "segment": "cv", "lat": 28.36, "lon": 76.94, "demand": {"CST": 250, "MRB": 500}},
+    "C14": {"name": "Aftermarket North", "segment": "cv", "lat": 28.65, "lon": 77.2, "demand": {"CST": 100, "MRB": 200}},
+    "C15": {"name": "Aftermarket South", "segment": "cv", "lat": 12.97, "lon": 77.59, "demand": {"CST": 50, "MRB": 100}}
+  },
+
+  "prospects": {
+    "P01": {"name": "Sabarmati Metro", "segment": "rail", "lat": 23.02, "lon": 72.57, "demand": {"PST": 12, "FLK": 4, "LGR": 40}},
+    "P02": {"name": "Brahmaputra Rail Link", "segment": "rail", "lat": 26.14, "lon": 91.74, "demand": {"LGR": 50, "PST": 8}},
+    "P03": {"name": "Arabian Sea Exports", "segment": "rail", "lat": 18.95, "lon": 72.95, "demand": {"IPN": 6, "PST": 6}},
+    "P04": {"name": "Vembanad Metro", "segment": "rail", "lat": 9.93, "lon": 76.27, "demand": {"PST": 6, "FLK": 3, "LGR": 20}},
+    "P05": {"name": "Bundelkhand E-Bus", "segment": "cv", "lat": 25.45, "lon": 78.57, "demand": {"CST": 400, "MRB": 800}},
+    "P06": {"name": "Kalinga Freight Wagons", "segment": "rail", "lat": 20.3, "lon": 85.82, "demand": {"LGR": 60, "IPN": 3}}
+  }
+}
